@@ -4,15 +4,9 @@ All names and IPs in this file are examples. Replace them consistently before de
 
 ## Logical topology
 
-```text
-WAN
- |
-[pfSense / FortiGate]
- | VLAN 10 servers | VLAN 20 clients | VLAN 99 management | VLAN 30 guest (optional)
- |                 |                 |                    `-- Internet-only
- `-- DC01: AD DS + DNS (+ DHCP in small lab)
-       `-- Optional DC02 / member servers
-```
+![GNS3 topology capture showing Cloud1, pfSense, Switch1, and the lab endpoints](topology-gns3.png)
+
+*Figure. Topology image supplied from GNS3. The image shows node/link layout; the VLAN/IP assignments below are the documented example addressing plan and should be reconciled with the actual GNS3 project before use.*
 
 Firewall is the default gateway for each VLAN. Use trunk/access ports appropriately on the virtual or physical switch. If Windows DHCP is centralized on VLAN 10, configure an IP helper/relay on VLAN 20 (and any other authorized client VLAN), targeting the DHCP server. Do not relay guest requests into the domain DHCP service.
 
