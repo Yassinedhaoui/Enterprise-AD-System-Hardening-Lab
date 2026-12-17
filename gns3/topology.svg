@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760" role="img" aria-labelledby="title desc">
+  <title id="title">Enterprise AD and System Hardening Lab — GNS3 topology</title>
+  <desc id="desc">A GNS3 NAT node connects to a pfSense firewall. Its 802.1Q trunk connects to a VLAN switch with server, client, management, and guest segments.</desc>
+  <defs>
+    <style>
+      text { font-family: Inter, Segoe UI, Arial, sans-serif; fill: #e6edf7; }
+      .muted { fill: #9fb0c7; }
+      .title { font-size: 27px; font-weight: 700; }
+      .subtitle { font-size: 14px; }
+      .label { font-size: 15px; font-weight: 700; }
+      .small { font-size: 12px; }
+      .tiny { font-size: 11px; }
+      .node { fill: #111d30; stroke: #5b7597; stroke-width: 2; rx: 12; }
+      .firewall { fill: #19283b; stroke: #38bdf8; stroke-width: 2.5; rx: 14; }
+      .switch { fill: #132b36; stroke: #2dd4bf; stroke-width: 2; rx: 12; }
+      .vlan10 { fill: #15283c; stroke: #60a5fa; stroke-width: 2; rx: 14; }
+      .vlan20 { fill: #172a25; stroke: #34d399; stroke-width: 2; rx: 14; }
+      .vlan30 { fill: #30251c; stroke: #fbbf24; stroke-width: 2; rx: 14; }
+      .vlan99 { fill: #2b2033; stroke: #c084fc; stroke-width: 2; rx: 14; }
+      .link { fill: none; stroke: #9fb0c7; stroke-width: 3; }
+      .trunk { fill: none; stroke: #2dd4bf; stroke-width: 4; }
+      .accent { fill: #38bdf8; }
+      .badge { fill: #0b1524; stroke: #38516d; stroke-width: 1; rx: 8; }
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9fb0c7"/></marker>
+  </defs>
+  <rect width="1280" height="760" fill="#09111f"/>
+  <text x="40" y="48" class="title">Enterprise AD &amp; System Hardening Lab</text>
+  <text x="40" y="74" class="subtitle muted">GNS3 logical topology · example addressing only · replace values for your isolated lab</text>
+
+  <!-- WAN / NAT -->
+  <rect x="490" y="105" width="300" height="74" class="node"/>
+  <text x="640" y="135" text-anchor="middle" class="label">GNS3 NAT (optional WAN)</text>
+  <text x="640" y="157" text-anchor="middle" class="small muted">Outbound update access only · no inbound port forwards</text>
+  <path d="M640 179 L640 224" class="link" marker-end="url(#arrow)"/>
+  <text x="656" y="207" class="tiny muted">WAN · em0</text>
+
+  <!-- Firewall -->
+  <rect x="430" y="226" width="420" height="112" class="firewall"/>
+  <text x="640" y="262" text-anchor="middle" class="label">FW1 · pfSense CE</text>
+  <text x="640" y="286" text-anchor="middle" class="small">VLAN gateways · inter-VLAN ACLs · DHCP relay · WAN NAT</text>
+  <rect x="554" y="300" width="172" height="24" class="badge"/>
+  <text x="640" y="317" text-anchor="middle" class="tiny">em1 · 802.1Q trunk</text>
+
+  <!-- Switch -->
+  <path d="M640 338 L640 390" class="trunk"/>
+  <text x="655" y="372" class="tiny" fill="#2dd4bf">VLANs 10 / 20 / 30 / 99</text>
+  <rect x="455" y="391" width="370" height="75" class="switch"/>
+  <text x="640" y="420" text-anchor="middle" class="label">SW1 · VLAN-capable switch</text>
+  <text x="640" y="444" text-anchor="middle" class="small muted">IOSvL2 or compatible GNS3 appliance · Gi0/0 trunk to FW1</text>
+
+  <!-- Branch lines -->
+  <path d="M640 466 L640 501 M145 501 L1135 501 M145 501 L145 528 M475 501 L475 528 M805 501 L805 528 M1135 501 L1135 528" class="link"/>
+
+  <!-- VLAN 10 -->
+  <rect x="35" y="529" width="220" height="177" class="vlan10"/>
+  <text x="55" y="559" class="label">VLAN 10 · SERVERS</text>
+  <text x="55" y="583" class="small">10.20.10.0/24</text>
+  <text x="55" y="605" class="small muted">Gateway · 10.20.10.1</text>
+  <rect x="55" y="622" width="180" height="61" class="node"/>
+  <text x="145" y="647" text-anchor="middle" class="label">DC01</text>
+  <text x="145" y="667" text-anchor="middle" class="tiny muted">10.20.10.10 · AD DS / DNS / DHCP</text>
+
+  <!-- VLAN 20 -->
+  <rect x="365" y="529" width="220" height="177" class="vlan20"/>
+  <text x="385" y="559" class="label">VLAN 20 · CLIENTS</text>
+  <text x="385" y="583" class="small">10.20.20.0/24</text>
+  <text x="385" y="605" class="small muted">GW .1 · DHCP .100–.199</text>
+  <rect x="385" y="622" width="180" height="61" class="node"/>
+  <text x="475" y="647" text-anchor="middle" class="label">WS01</text>
+  <text x="475" y="667" text-anchor="middle" class="tiny muted">Domain-joined Windows client</text>
+
+  <!-- VLAN 99 -->
+  <rect x="695" y="529" width="220" height="177" class="vlan99"/>
+  <text x="715" y="559" class="label">VLAN 99 · MGMT</text>
+  <text x="715" y="583" class="small">10.20.99.0/24</text>
+  <text x="715" y="605" class="small muted">Gateway · 10.20.99.1</text>
+  <rect x="715" y="622" width="180" height="61" class="node"/>
+  <text x="805" y="647" text-anchor="middle" class="label">ADMIN01</text>
+  <text x="805" y="667" text-anchor="middle" class="tiny muted">10.20.99.10 · RSAT / jump host</text>
+
+  <!-- VLAN 30 -->
+  <rect x="1025" y="529" width="220" height="177" class="vlan30"/>
+  <text x="1045" y="559" class="label">VLAN 30 · GUEST</text>
+  <text x="1045" y="583" class="small">10.20.30.0/24</text>
+  <text x="1045" y="605" class="small muted">Internet-only · no internal route</text>
+  <rect x="1045" y="622" width="180" height="61" class="node"/>
+  <text x="1135" y="647" text-anchor="middle" class="label">GUEST01</text>
+  <text x="1135" y="667" text-anchor="middle" class="tiny muted">VPCS / disposable guest endpoint</text>
+
+  <text x="40" y="739" class="tiny muted">Note: GNS3 appliance images are not included. Use licensed/authorized images and test allow/deny flows; the diagram is a build reference, not evidence of a running lab.</text>
+</svg>
