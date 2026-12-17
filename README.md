@@ -33,6 +33,9 @@ Objectives:
 ├── firewall/
 │   ├── pfsense.md                  # pfSense interface/rule reference
 │   └── fortigate.md                # FortiGate policy reference/CLI skeleton
+├── gns3/
+│   ├── README.md                   # GNS3 node inventory, wiring, VLANs and build steps
+│   └── topology.svg                # visual GNS3 topology reference
 ├── gpo-baselines/
 │   └── baseline-settings.md        # settings, scope, caveats and rollout
 ├── scripts/
@@ -45,7 +48,7 @@ Objectives:
 
 ## Architecture at a glance
 
-The domain controller provides AD DS and integrated DNS. DHCP may run on the DC for a small isolated lab, or on a dedicated authorized server; clients in routed VLANs require a DHCP relay/IP helper at the L3 gateway. Clients use only internal AD DNS. The firewall routes between VLANs and applies least-privilege rules; it is not a replacement for Windows host firewall or AD authorization.
+The domain controller provides AD DS and integrated DNS. DHCP may run on the DC for a small isolated lab, or on a dedicated authorized server; clients in routed VLANs require a DHCP relay/IP helper at the L3 gateway. Clients use only internal AD DNS. The firewall routes between VLANs and applies least-privilege rules; it is not a replacement for Windows host firewall or AD authorization. For an appliance-level build plan with GNS3 nodes, interface wiring, switch VLAN example, and firewall workflow, see [`gns3/README.md`](gns3/README.md).
 
 ```text
                       Internet / WAN
