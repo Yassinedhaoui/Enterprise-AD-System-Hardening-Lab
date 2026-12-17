@@ -1,0 +1,35 @@
+# Secrets and local credentials
+*.pfx
+*.p12
+*.key
+*.pem
+*.kdbx
+*.rdp
+*.credentials
+*.secret
+.env
+.env.*
+!.env.example
+
+# Windows / PowerShell transient output
+Thumbs.db
+Desktop.ini
+*.log
+*.tmp
+*.bak
+*.out
+*.transcript
+
+# GPO exports and machine-specific inventories may contain sensitive details
+GPO-Backups/
+GPOBackup/
+GpoBackup/
+*.GPO.zip
+*.gpo.zip
+
+# Editor / operating-system files
+.vscode/
+.idea/
+.DS_Store
+*.swp
+*.swo
