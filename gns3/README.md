@@ -1,34 +1,12 @@
 # GNS3 build guide — Enterprise AD & System Hardening Lab
 
-This is a **GNS3 implementation blueprint** for the repository's lab, with node inventory, interfaces, VLAN plan, configuration sequence, and validation steps. See the [GNS3-desktop-style PNG topology image](topology.png) or the [editable logical SVG](topology.svg). The PNG is a designed visual reference, not a screenshot from a running GNS3 session; no GNS3 appliances were launched here. This guide does not bundle GNS3 appliance images, Windows ISOs, or pfSense/FortiGate firmware: obtain those only from their authorized sources and import them into your own GNS3 installation. The VLAN/IP values below are examples; replace them consistently if they overlap with your local networks.
+This is a **GNS3 implementation blueprint** for the repository's lab, with node inventory, interfaces, VLAN plan, configuration sequence, and validation steps. See the [GNS3-style topology image](../architecture/topology-gns3.png) or the [editable logical SVG](topology.svg). The PNG is a designed visual reference, not a screenshot from a running GNS3 session; no GNS3 appliances were launched here. This guide does not bundle GNS3 appliance images, Windows ISOs, or pfSense/FortiGate firmware: obtain those only from their authorized sources and import them into your own GNS3 installation. The VLAN/IP values below are examples; replace them consistently if they overlap with your local networks.
 
 ## Topology
 
-```text
-                         GNS3 NAT node
-                      (outbound only / optional)
-                              |
-                           em0 / WAN
-                    +-------------------+
-                    | FW1: pfSense CE    |
-                    | inter-VLAN routing |
-                    | firewall + relay  |
-                    +---------+---------+
-                              | em1: 802.1Q trunk (10,20,30,99)
-                     Gi0/0 trunk (SW1)
-                    +---------+---------+
-                    | SW1: IOSvL2 or a  |
-                    | VLAN-capable GNS3 |
-                    | switch appliance  |
-       +------------+----------+----------+------------+
-       |            |          |          |            |
- VLAN 10         VLAN 20    VLAN 99    VLAN 30      (other ports)
- Servers         Clients    Admin      Guest         optional
-       |            |          |          |
- DC01             WS01       ADMIN01    GUEST01
- Windows Server   Windows    Windows    VPCS or
- AD DS/DNS/DHCP   client     + RSAT     test client
-```
+![GNS3 topology: Cloud1 → pfSense → Switch1 → DC01, WS01, Admin, and GUEST01](../architecture/topology-gns3.png)
+
+The image follows the topology you supplied. In the configuration steps below, the equivalent node aliases are NAT1 = Cloud1, FW1 = `pfsense-1`, SW1 = `Switch1`, and ADMIN01 = `Admin`.
 
 **Control-plane choice:** The example uses pfSense as the one active edge router/firewall. FortiGate can replace FW1, but do not run both as competing gateways unless intentionally designing a routed firewall chain. See `../firewall/fortigate.md` for an alternative rule reference.
 
