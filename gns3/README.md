@@ -1,6 +1,6 @@
 # GNS3 build guide — Enterprise AD & System Hardening Lab
 
-This is a **GNS3 implementation blueprint** for the repository's lab, with node inventory, interfaces, VLAN plan, configuration sequence, and validation steps. It does not bundle GNS3 appliance images, Windows ISOs, or pfSense/FortiGate firmware: obtain those only from their authorized sources and import them into your own GNS3 installation. The VLAN/IP values below are examples; replace them consistently if they overlap with your local networks.
+This is a **GNS3 implementation blueprint** for the repository's lab, with node inventory, interfaces, VLAN plan, configuration sequence, and validation steps. See the [PNG topology image](topology.png) (or [editable SVG](topology.svg)). It does not bundle GNS3 appliance images, Windows ISOs, or pfSense/FortiGate firmware: obtain those only from their authorized sources and import them into your own GNS3 installation. The VLAN/IP values below are examples; replace them consistently if they overlap with your local networks.
 
 ## Topology
 

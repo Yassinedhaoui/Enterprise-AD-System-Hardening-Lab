@@ -35,7 +35,8 @@ Objectives:
 │   └── fortigate.md                # FortiGate policy reference/CLI skeleton
 ├── gns3/
 │   ├── README.md                   # GNS3 node inventory, wiring, VLANs and build steps
-│   └── topology.svg                # visual GNS3 topology reference
+│   ├── topology.png                # topology image
+│   └── topology.svg                # editable vector topology reference
 ├── gpo-baselines/
 │   └── baseline-settings.md        # settings, scope, caveats and rollout
 ├── scripts/
